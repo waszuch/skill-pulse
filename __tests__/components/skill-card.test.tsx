@@ -20,7 +20,7 @@ describe('SkillCard Component', () => {
 
   it('should render skill level', () => {
     render(<SkillCard {...mockProps} />)
-    expect(screen.getByText('Level 4 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Poziom 4 z 5')).toBeInTheDocument()
   })
 
   it('should render all tags', () => {
@@ -86,12 +86,12 @@ describe('SkillCard Component', () => {
 
   it('should render correctly with level 1', () => {
     render(<SkillCard {...mockProps} level={1} />)
-    expect(screen.getByText('Level 1 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Poziom 1 z 5')).toBeInTheDocument()
   })
 
   it('should render correctly with level 5', () => {
     render(<SkillCard {...mockProps} level={5} />)
-    expect(screen.getByText('Level 5 of 5')).toBeInTheDocument()
+    expect(screen.getByText('Poziom 5 z 5')).toBeInTheDocument()
   })
 
   it('should have proper card structure', () => {

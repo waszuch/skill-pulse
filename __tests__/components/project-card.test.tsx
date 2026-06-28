@@ -35,7 +35,7 @@ describe('ProjectCard Component', () => {
   it('should render project link when provided', () => {
     render(<ProjectCard {...mockProps} />)
     
-    const link = screen.getByRole('link', { name: /view project/i })
+    const link = screen.getByRole('link', { name: /zobacz projekt/i })
     expect(link).toBeInTheDocument()
     expect(link).toHaveAttribute('href', 'https://example.com')
     expect(link).toHaveAttribute('target', '_blank')
@@ -45,7 +45,7 @@ describe('ProjectCard Component', () => {
   it('should not render link when not provided', () => {
     render(<ProjectCard {...mockProps} link={undefined} />)
     
-    const link = screen.queryByRole('link', { name: /view project/i })
+    const link = screen.queryByRole('link', { name: /zobacz projekt/i })
     expect(link).not.toBeInTheDocument()
   })
 

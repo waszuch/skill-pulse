@@ -39,13 +39,13 @@ export function ProjectsTechChart({ projects }: ProjectsTechChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Top Technologies</CardTitle>
-        <CardDescription>Most used technologies across your projects</CardDescription>
+        <CardTitle>Najpopularniejsze technologie</CardTitle>
+        <CardDescription>Najczęściej używane technologie w projektach</CardDescription>
       </CardHeader>
       <CardContent>
         {chartData.length === 0 ? (
           <div className="flex items-center justify-center h-[300px] text-muted-foreground">
-            No projects data available
+            Brak danych o projektach
           </div>
         ) : (
           <div className="space-y-4">

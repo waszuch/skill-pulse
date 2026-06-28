@@ -23,7 +23,7 @@ export function SkillCard({ id, name, level, tags, onEdit, onDelete }: SkillCard
           <div className="flex-1">
             <CardTitle className="text-xl">{name}</CardTitle>
             <CardDescription className="mt-2">
-              Level {level} of 5
+              Poziom {level} z 5
             </CardDescription>
           </div>
           <div className="flex gap-2">
@@ -31,6 +31,7 @@ export function SkillCard({ id, name, level, tags, onEdit, onDelete }: SkillCard
               variant="ghost"
               size="icon"
               onClick={() => onEdit(id)}
+              aria-label={`Edytuj umiejętność ${name}`}
               className="h-8 w-8"
             >
               <Pencil className="h-4 w-4" />
@@ -39,6 +40,7 @@ export function SkillCard({ id, name, level, tags, onEdit, onDelete }: SkillCard
               variant="ghost"
               size="icon"
               onClick={() => onDelete(id)}
+              aria-label={`Usuń umiejętność ${name}`}
               className="h-8 w-8 text-destructive hover:text-destructive"
             >
               <Trash2 className="h-4 w-4" />
@@ -61,7 +63,7 @@ export function SkillCard({ id, name, level, tags, onEdit, onDelete }: SkillCard
           {tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
+                <Badge key={tag} variant="secondary" className="bg-primary/10 text-primary">
                   {tag}
                 </Badge>
               ))}

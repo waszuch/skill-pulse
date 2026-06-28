@@ -6,28 +6,28 @@ import { Badge } from "@/components/ui/badge";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <section className="flex-1 flex items-center justify-center bg-gradient-to-b from-background to-muted/20">
+      <section className="flex-1 flex items-center justify-center bg-gradient-to-b from-primary/10 via-background to-accent/20">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-8 text-center">
             <Badge variant="secondary" className="px-4 py-1">
-              🚀 Built for Developers
+              🚀 Dla developerów
             </Badge>
             <div className="space-y-4 max-w-3xl">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-                Manage Your Skills & Projects
-                <span className="block text-primary mt-2">All in One Place</span>
+                Zarządzaj umiejętnościami i projektami
+                <span className="block text-primary mt-2">W jednym miejscu</span>
               </h1>
               <p className="mx-auto max-w-[700px] text-muted-foreground text-lg md:text-xl">
-                SkillPulse helps developers track their technical skills, manage projects, 
-                and visualize their growth with beautiful dashboards.
+                SkillPulse pomaga śledzić umiejętności techniczne, porządkować projekty
+                i obserwować rozwój na czytelnych dashboardach.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild>
-                <Link href="/sign-up">Get Started Free</Link>
+                <Link href="/sign-up">Zacznij za darmo</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="#features">Learn More</Link>
+                <Link href="#features">Zobacz funkcje</Link>
               </Button>
             </div>
           </div>
@@ -38,64 +38,64 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              Everything You Need
+              Wszystko, czego potrzebujesz
             </h2>
             <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto">
-              Powerful features to help you organize and showcase your developer journey
+              Funkcje, które pomagają uporządkować i pokazać Twój rozwój jako developera
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Card>
+            <Card className="border-primary/20 bg-primary/5">
               <CardHeader>
                 <div className="text-4xl mb-2">📚</div>
-                <CardTitle>Skill Management</CardTitle>
+                <CardTitle>Zarządzanie umiejętnościami</CardTitle>
                 <CardDescription>
-                  Track your technical skills with customizable levels (1-5) and organize them with tags
+                  Śledź umiejętności techniczne, oceniaj poziom 1-5 i porządkuj je tagami
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card>
+            <Card className="border-chart-2/30 bg-chart-2/10">
               <CardHeader>
                 <div className="text-4xl mb-2">🚀</div>
-                <CardTitle>Project Portfolio</CardTitle>
+                <CardTitle>Portfolio projektów</CardTitle>
                 <CardDescription>
-                  Showcase your projects with descriptions, tech stacks, and live links
+                  Prezentuj projekty z opisami, technologiami i linkami do wersji live
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card>
+            <Card className="border-chart-3/30 bg-chart-3/10">
               <CardHeader>
                 <div className="text-4xl mb-2">📊</div>
-                <CardTitle>Visual Dashboard</CardTitle>
+                <CardTitle>Wizualny dashboard</CardTitle>
                 <CardDescription>
-                  Visualize your skill distribution and project analytics with beautiful charts
+                  Zobacz rozkład umiejętności i statystyki projektów na kolorowych wykresach
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card>
+            <Card className="border-chart-4/30 bg-chart-4/10">
               <CardHeader>
                 <div className="text-4xl mb-2">🔐</div>
-                <CardTitle>Secure Authentication</CardTitle>
+                <CardTitle>Bezpieczne logowanie</CardTitle>
                 <CardDescription>
-                  Powered by Clerk for secure, hassle-free authentication
+                  Oparte o Clerk, aby logowanie było bezpieczne i bezproblemowe
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card>
+            <Card className="border-chart-5/30 bg-chart-5/10">
               <CardHeader>
                 <div className="text-4xl mb-2">⚡</div>
-                <CardTitle>Real-time Sync</CardTitle>
+                <CardTitle>Synchronizacja na żywo</CardTitle>
                 <CardDescription>
-                  Lightning-fast updates with Convex backend infrastructure
+                  Błyskawiczne aktualizacje dzięki backendowi Convex
                 </CardDescription>
               </CardHeader>
             </Card>
-            <Card>
+            <Card className="border-accent/40 bg-accent/20">
               <CardHeader>
                 <div className="text-4xl mb-2">🎨</div>
-                <CardTitle>Modern UI</CardTitle>
+                <CardTitle>Nowoczesny interfejs</CardTitle>
                 <CardDescription>
-                  Beautiful, responsive design with dark mode support
+                  Estetyczny, responsywny widok z obsługą trybu ciemnego
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -107,10 +107,10 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              Built with Modern Tech
+              Zbudowane na nowoczesnym stacku
             </h2>
             <p className="text-muted-foreground text-lg">
-              SkillPulse is built using the latest and greatest web technologies:
+              SkillPulse korzysta ze sprawdzonych technologii webowych:
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-4">
               <Badge variant="secondary">Next.js 15</Badge>
@@ -132,13 +132,13 @@ export default function Home() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center space-y-6 text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-              Ready to Level Up?
+              Gotowy na kolejny poziom?
             </h2>
             <p className="max-w-2xl text-lg opacity-90">
-              Join developers who are already tracking their skills and building their portfolios with SkillPulse
+              Dołącz do developerów, którzy śledzą umiejętności i budują portfolio w SkillPulse
             </p>
             <Button size="lg" variant="secondary" asChild>
-              <Link href="/sign-up">Start Your Journey</Link>
+              <Link href="/sign-up">Rozpocznij</Link>
             </Button>
           </div>
         </div>

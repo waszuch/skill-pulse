@@ -6,21 +6,21 @@ describe('Home Page', () => {
   it('should render main heading', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Manage Your Skills & Projects/i)).toBeInTheDocument()
-    expect(screen.getByText(/All in One Place/i)).toBeInTheDocument()
+    expect(screen.getByText(/Zarządzaj umiejętnościami i projektami/i)).toBeInTheDocument()
+    expect(screen.getByText(/W jednym miejscu/i)).toBeInTheDocument()
   })
 
   it('should render hero description', () => {
     render(<Home />)
     
-    expect(screen.getByText(/SkillPulse helps developers track their technical skills/i)).toBeInTheDocument()
+    expect(screen.getByText(/SkillPulse pomaga śledzić umiejętności techniczne/i)).toBeInTheDocument()
   })
 
   it('should render CTA buttons in hero section', () => {
     render(<Home />)
     
-    const getStartedButton = screen.getByRole('link', { name: /get started free/i })
-    const learnMoreButton = screen.getByRole('link', { name: /learn more/i })
+    const getStartedButton = screen.getByRole('link', { name: /zacznij za darmo/i })
+    const learnMoreButton = screen.getByRole('link', { name: /zobacz funkcje/i })
     
     expect(getStartedButton).toBeInTheDocument()
     expect(learnMoreButton).toBeInTheDocument()
@@ -29,37 +29,37 @@ describe('Home Page', () => {
     expect(learnMoreButton).toHaveAttribute('href', '#features')
   })
 
-  it('should render "Built for Developers" badge', () => {
+  it('should render developer badge', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Built for Developers/i)).toBeInTheDocument()
+    expect(screen.getByText(/Dla developerów/i)).toBeInTheDocument()
   })
 
   it('should render features section', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Everything You Need/i)).toBeInTheDocument()
+    expect(screen.getByText(/Wszystko, czego potrzebujesz/i)).toBeInTheDocument()
     
-    expect(screen.getByText('Skill Management')).toBeInTheDocument()
-    expect(screen.getByText('Project Portfolio')).toBeInTheDocument()
-    expect(screen.getByText('Visual Dashboard')).toBeInTheDocument()
-    expect(screen.getByText('Secure Authentication')).toBeInTheDocument()
-    expect(screen.getByText('Real-time Sync')).toBeInTheDocument()
-    expect(screen.getByText('Modern UI')).toBeInTheDocument()
+    expect(screen.getByText('Zarządzanie umiejętnościami')).toBeInTheDocument()
+    expect(screen.getByText('Portfolio projektów')).toBeInTheDocument()
+    expect(screen.getByText('Wizualny dashboard')).toBeInTheDocument()
+    expect(screen.getByText('Bezpieczne logowanie')).toBeInTheDocument()
+    expect(screen.getByText('Synchronizacja na żywo')).toBeInTheDocument()
+    expect(screen.getByText('Nowoczesny interfejs')).toBeInTheDocument()
   })
 
   it('should render feature descriptions', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Track your technical skills with customizable levels/i)).toBeInTheDocument()
-    expect(screen.getByText(/Showcase your projects with descriptions/i)).toBeInTheDocument()
-    expect(screen.getByText(/Visualize your skill distribution/i)).toBeInTheDocument()
+    expect(screen.getByText(/Śledź umiejętności techniczne/i)).toBeInTheDocument()
+    expect(screen.getByText(/Prezentuj projekty z opisami/i)).toBeInTheDocument()
+    expect(screen.getByText(/Zobacz rozkład umiejętności/i)).toBeInTheDocument()
   })
 
   it('should render technology stack section', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Built with Modern Tech/i)).toBeInTheDocument()
+    expect(screen.getByText(/Zbudowane na nowoczesnym stacku/i)).toBeInTheDocument()
     
     expect(screen.getByText('Next.js 15')).toBeInTheDocument()
     expect(screen.getByText('React 19')).toBeInTheDocument()
@@ -76,10 +76,10 @@ describe('Home Page', () => {
   it('should render final CTA section', () => {
     render(<Home />)
     
-    expect(screen.getByText(/Ready to Level Up?/i)).toBeInTheDocument()
-    expect(screen.getByText(/Join developers who are already tracking their skills/i)).toBeInTheDocument()
+    expect(screen.getByText(/Gotowy na kolejny poziom?/i)).toBeInTheDocument()
+    expect(screen.getByText(/Dołącz do developerów/i)).toBeInTheDocument()
     
-    const ctaButton = screen.getByRole('link', { name: /start your journey/i })
+    const ctaButton = screen.getByRole('link', { name: /rozpocznij/i })
     expect(ctaButton).toBeInTheDocument()
     expect(ctaButton).toHaveAttribute('href', '/sign-up')
   })

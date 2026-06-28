@@ -70,13 +70,13 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor={field.name}>Skill Name</Label>
+            <Label htmlFor={field.name}>Nazwa umiejętności</Label>
             <Input
               id={field.name}
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
               onBlur={field.handleBlur}
-              placeholder="e.g., TypeScript, React, Node.js"
+              placeholder="np. TypeScript, React, Node.js"
               disabled={isLoading}
             />
             {field.state.meta.errors.length > 0 && (
@@ -94,7 +94,7 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor={field.name}>Proficiency Level (1-5)</Label>
+            <Label htmlFor={field.name}>Poziom zaawansowania (1-5)</Label>
             <div className="flex items-center gap-4">
               <Input
                 id={field.name}
@@ -115,7 +115,8 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
                       type="button"
                       onClick={() => field.handleChange(lvl)}
                       disabled={isLoading}
-                      className={`h-8 w-8 rounded border-2 transition-colors ${
+                      aria-label={`Ustaw poziom ${lvl}`}
+                      className={`h-8 w-8 cursor-pointer rounded border-2 transition-colors disabled:cursor-not-allowed ${
                         field.state.value >= lvl
                           ? "bg-primary border-primary"
                           : "bg-muted border-muted-foreground/20"
@@ -140,11 +141,11 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor="tag-input">Tags</Label>
+            <Label htmlFor="tag-input">Tagi</Label>
             <div className="flex gap-2">
               <Input
                 id="tag-input"
-                placeholder="Add a tag and press Enter"
+                placeholder="Dodaj tag i naciśnij Enter"
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -163,7 +164,7 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
                 }}
                 disabled={isLoading}
               >
-                Add
+                Dodaj
               </Button>
             </div>
             {field.state.value.length > 0 && (
@@ -175,7 +176,8 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
                       type="button"
                       onClick={() => removeTag(tag)}
                       disabled={isLoading}
-                      className="ml-1 hover:bg-destructive/20 rounded-full p-0.5"
+                      aria-label={`Usuń tag ${tag}`}
+                      className="ml-1 cursor-pointer rounded-full p-0.5 hover:bg-destructive/20 disabled:cursor-not-allowed"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -193,11 +195,11 @@ export function SkillForm({ initialData, onSubmit, onCancel, isLoading = false }
       <div className="flex justify-end gap-3">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
-            Cancel
+            Anuluj
           </Button>
         )}
         <Button type="submit" disabled={isLoading}>
-          {isLoading ? "Saving..." : initialData ? "Update Skill" : "Add Skill"}
+          {isLoading ? "Zapisywanie..." : initialData ? "Zapisz zmiany" : "Dodaj umiejętność"}
         </Button>
       </div>
     </form>

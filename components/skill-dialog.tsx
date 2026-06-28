@@ -40,11 +40,11 @@ export function SkillDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>{initialData ? "Edit Skill" : "Add New Skill"}</DialogTitle>
+          <DialogTitle>{initialData ? "Edytuj umiejętność" : "Dodaj nową umiejętność"}</DialogTitle>
           <DialogDescription>
             {initialData
-              ? "Update your skill information below."
-              : "Add a new skill to track your progress."}
+              ? "Zaktualizuj informacje o umiejętności."
+              : "Dodaj umiejętność, aby śledzić swoje postępy."}
           </DialogDescription>
         </DialogHeader>
         <SkillForm

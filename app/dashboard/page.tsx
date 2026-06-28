@@ -38,71 +38,71 @@ export default function DashboardPage() {
       <div className="space-y-8">
         <div>
           <h1 className="text-4xl font-bold tracking-tight">
-            Welcome back, {user?.firstName || "there"}! 👋
+            Witaj ponownie, {user?.firstName || "użytkowniku"}! 👋
           </h1>
           <p className="text-muted-foreground mt-2">
-            Here's an overview of your skills and projects
+            Tu zobaczysz podsumowanie swoich umiejętności i projektów
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <Card>
+          <Card className="border-primary/20 bg-primary/5">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Skills</CardTitle>
+              <CardTitle className="text-sm font-medium">Umiejętności</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{totalSkills}</div>
-              <p className="text-xs text-muted-foreground">Skills tracked</p>
+              <p className="text-xs text-muted-foreground">Śledzone pozycje</p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-chart-2/30 bg-chart-2/10">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
+              <CardTitle className="text-sm font-medium">Projekty</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{totalProjects}</div>
-              <p className="text-xs text-muted-foreground">In your portfolio</p>
+              <p className="text-xs text-muted-foreground">W portfolio</p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-chart-3/30 bg-chart-3/10">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Average Level</CardTitle>
+              <CardTitle className="text-sm font-medium">Średni poziom</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{averageLevel}</div>
               <p className="text-xs text-muted-foreground">
-                {totalSkills === 0 ? "No skills yet" : "Out of 5.0"}
+                {totalSkills === 0 ? "Brak umiejętności" : "W skali do 5.0"}
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-chart-4/30 bg-chart-4/10">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Unique Tags</CardTitle>
+              <CardTitle className="text-sm font-medium">Unikalne tagi</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{uniqueTags}</div>
-              <p className="text-xs text-muted-foreground">Different skill tags</p>
+              <p className="text-xs text-muted-foreground">Różne kategorie</p>
             </CardContent>
           </Card>
         </div>
 
         {totalSkills === 0 && totalProjects === 0 ? (
-          <Card>
+          <Card className="border-accent/40 bg-accent/20">
             <CardHeader>
-              <CardTitle>Quick Start</CardTitle>
+              <CardTitle>Szybki start</CardTitle>
               <CardDescription>
-                Get started by adding your first skill or project
+                Dodaj pierwszą umiejętność albo projekt, żeby zbudować dashboard
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row gap-4">
               <Button asChild>
-                <Link href="/skills">Add Your First Skill</Link>
+                <Link href="/skills">Dodaj pierwszą umiejętność</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/projects">Add Your First Project</Link>
+                <Link href="/projects">Dodaj pierwszy projekt</Link>
               </Button>
             </CardContent>
           </Card>
@@ -116,15 +116,15 @@ export default function DashboardPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Quick Actions</CardTitle>
-              <CardDescription>Manage your skills and projects</CardDescription>
+              <CardTitle>Szybkie akcje</CardTitle>
+              <CardDescription>Zarządzaj umiejętnościami i projektami</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               <Button asChild>
-                <Link href="/skills">Manage Skills</Link>
+                <Link href="/skills">Zarządzaj umiejętnościami</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/projects">Manage Projects</Link>
+                <Link href="/projects">Zarządzaj projektami</Link>
               </Button>
             </CardContent>
           </Card>
@@ -132,24 +132,24 @@ export default function DashboardPage() {
           {totalSkills > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle>Skill Summary</CardTitle>
-                <CardDescription>Breakdown of your skills</CardDescription>
+                <CardTitle>Podsumowanie umiejętności</CardTitle>
+                <CardDescription>Przekrój Twoich poziomów</CardDescription>
               </CardHeader>
               <CardContent className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Highest Level:</span>
+                  <span className="text-muted-foreground">Najwyższy poziom:</span>
                   <span className="font-medium">
                     {Math.max(...skills.map((s) => s.level))} / 5
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Lowest Level:</span>
+                  <span className="text-muted-foreground">Najniższy poziom:</span>
                   <span className="font-medium">
                     {Math.min(...skills.map((s) => s.level))} / 5
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Total Tags:</span>
+                  <span className="text-muted-foreground">Liczba tagów:</span>
                   <span className="font-medium">{allTags.length}</span>
                 </div>
               </CardContent>

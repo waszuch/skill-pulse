@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectDialog } from "@/components/project-dialog";
 import { LoadingSpinner } from "@/components/loading-spinner";
+import { DeleteConfirmDialog } from "@/components/delete-confirm-dialog";
 import type { ProjectFormData } from "@/lib/schemas";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Plus } from "lucide-react";
@@ -27,6 +28,8 @@ export default function ProjectsPage() {
     link?: string;
   } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [deletingProjectId, setDeletingProjectId] = useState<Id<"projects"> | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleOpenDialog = () => {
     setEditingProject(null);
@@ -48,13 +51,21 @@ export default function ProjectsPage() {
   };
 
   const handleDelete = async (id: Id<"projects">) => {
-    if (confirm("Are you sure you want to delete this project?")) {
-      try {
-        await deleteProject({ id });
-      } catch (error) {
-        console.error("Failed to delete project:", error);
-        alert("Failed to delete project. Please try again.");
-      }
+    setDeletingProjectId(id);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingProjectId) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteProject({ id: deletingProjectId });
+      setDeletingProjectId(null);
+    } catch (error) {
+      console.error("Nie udało się usunąć projektu:", error);
+      alert("Nie udało się usunąć projektu. Spróbuj ponownie.");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -78,8 +89,8 @@ export default function ProjectsPage() {
         });
       }
     } catch (error) {
-      console.error("Failed to save project:", error);
-      alert("Failed to save project. Please try again.");
+      console.error("Nie udało się zapisać projektu:", error);
+      alert("Nie udało się zapisać projektu. Spróbuj ponownie.");
     } finally {
       setIsLoading(false);
     }
@@ -93,32 +104,34 @@ export default function ProjectsPage() {
     );
   }
 
+  const deletingProject = projects.find((project) => project._id === deletingProjectId);
+
   return (
     <div className="container py-10">
       <div className="space-y-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
+            <h1 className="text-4xl font-bold tracking-tight">Projekty</h1>
             <p className="text-muted-foreground mt-2">
-              Showcase your portfolio and achievements
+              Prezentuj portfolio i swoje osiągnięcia
             </p>
           </div>
           <Button onClick={handleOpenDialog}>
             <Plus className="mr-2 h-4 w-4" />
-            Add Project
+            Dodaj projekt
           </Button>
         </div>
 
         {projects.length === 0 ? (
           <Card>
             <CardHeader>
-              <CardTitle>No projects yet</CardTitle>
+              <CardTitle>Brak projektów</CardTitle>
               <CardDescription>
-                Start by adding your first project to build your portfolio
+                Dodaj pierwszy projekt, aby zacząć budować portfolio
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button onClick={handleOpenDialog}>Add Your First Project</Button>
+              <Button onClick={handleOpenDialog}>Dodaj pierwszy projekt</Button>
             </CardContent>
           </Card>
         ) : (
@@ -144,6 +157,18 @@ export default function ProjectsPage() {
           initialData={editingProject || undefined}
           onSubmit={handleSubmit}
           isLoading={isLoading}
+        />
+        <DeleteConfirmDialog
+          open={deletingProjectId !== null}
+          onOpenChange={(open) => {
+            if (!open) setDeletingProjectId(null);
+          }}
+          title="Usunąć projekt?"
+          description={`Ta akcja jest nieodwracalna. ${
+            deletingProject ? `Projekt "${deletingProject.title}"` : "Wybrany projekt"
+          } zostanie trwale usunięty z Twojego portfolio.`}
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
         />
       </div>
     </div>

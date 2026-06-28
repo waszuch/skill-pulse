@@ -28,9 +28,9 @@ export function ProjectCard({ id, title, description, techStack, link, onEdit, o
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-primary mt-1 inline-flex items-center gap-1"
+                className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
               >
-                View Project <ExternalLink className="h-3 w-3" />
+                Zobacz projekt <ExternalLink className="h-3 w-3" />
               </a>
             )}
           </div>
@@ -39,6 +39,7 @@ export function ProjectCard({ id, title, description, techStack, link, onEdit, o
               variant="ghost"
               size="icon"
               onClick={() => onEdit(id)}
+              aria-label={`Edytuj projekt ${title}`}
               className="h-8 w-8"
             >
               <Pencil className="h-4 w-4" />
@@ -47,6 +48,7 @@ export function ProjectCard({ id, title, description, techStack, link, onEdit, o
               variant="ghost"
               size="icon"
               onClick={() => onDelete(id)}
+              aria-label={`Usuń projekt ${title}`}
               className="h-8 w-8 text-destructive hover:text-destructive"
             >
               <Trash2 className="h-4 w-4" />
@@ -59,7 +61,7 @@ export function ProjectCard({ id, title, description, techStack, link, onEdit, o
         {techStack.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-auto">
             {techStack.map((tech) => (
-              <Badge key={tech} variant="secondary">
+              <Badge key={tech} variant="secondary" className="bg-chart-2/10 text-chart-2">
                 {tech}
               </Badge>
             ))}

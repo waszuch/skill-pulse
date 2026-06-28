@@ -41,11 +41,11 @@ export function ProjectDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>{initialData ? "Edit Project" : "Add New Project"}</DialogTitle>
+          <DialogTitle>{initialData ? "Edytuj projekt" : "Dodaj nowy projekt"}</DialogTitle>
           <DialogDescription>
             {initialData
-              ? "Update your project information below."
-              : "Add a new project to showcase in your portfolio."}
+              ? "Zaktualizuj informacje o projekcie."
+              : "Dodaj projekt, aby pokazać go w portfolio."}
           </DialogDescription>
         </DialogHeader>
         <ProjectForm

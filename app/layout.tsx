@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SkillPulse - Manage Your Skills & Projects",
-  description: "A platform for developers to manage and showcase their skills and projects",
+  title: "SkillPulse - zarządzaj umiejętnościami i projektami",
+  description: "Platforma dla developerów do zarządzania umiejętnościami i prezentowania projektów",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="pl" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

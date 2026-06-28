@@ -14,11 +14,11 @@ const CustomTooltip = ({ active, payload }: any) => {
       <div className="bg-popover border border-border rounded-lg p-3 shadow-lg">
         <p className="font-semibold mb-2">{data.level}</p>
         <p className="text-sm text-muted-foreground mb-2">
-          Count: <span className="font-medium text-foreground">{data.count}</span>
+          Liczba: <span className="font-medium text-foreground">{data.count}</span>
         </p>
         {data.skillNames && data.skillNames.length > 0 && (
           <div className="mt-2">
-            <p className="text-xs text-muted-foreground mb-1">Skills:</p>
+            <p className="text-xs text-muted-foreground mb-1">Umiejętności:</p>
             <ul className="list-disc list-inside space-y-1">
               {data.skillNames.map((name: string, index: number) => (
                 <li key={index} className="text-sm text-foreground">
@@ -38,7 +38,7 @@ export function SkillLevelsChart({ skills }: SkillLevelsChartProps) {
   const levelCounts = [1, 2, 3, 4, 5].map((level) => {
     const skillsAtLevel = skills.filter((skill) => skill.level === level);
     return {
-      level: `Level ${level}`,
+      level: `Poziom ${level}`,
       count: skillsAtLevel.length,
       skillNames: skillsAtLevel.map((skill) => skill.name),
     };
@@ -55,13 +55,13 @@ export function SkillLevelsChart({ skills }: SkillLevelsChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Skill Levels Distribution</CardTitle>
-        <CardDescription>Number of skills at each proficiency level</CardDescription>
+        <CardTitle>Rozkład poziomów umiejętności</CardTitle>
+        <CardDescription>Liczba umiejętności na każdym poziomie zaawansowania</CardDescription>
       </CardHeader>
       <CardContent>
         {skills.length === 0 ? (
           <div className="flex items-center justify-center h-[300px] text-muted-foreground">
-            No skills data available
+            Brak danych o umiejętnościach
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={300}>

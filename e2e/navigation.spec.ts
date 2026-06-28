@@ -5,7 +5,7 @@ test.describe('Navigation', () => {
     await page.goto('/')
     
     await expect(page).toHaveURL('/')
-    await expect(page.locator('h1')).toContainText('Manage Your Skills')
+    await expect(page.locator('h1')).toContainText('Zarządzaj umiejętnościami')
   })
 
   test('should have working navigation links in header', async ({ page }) => {
@@ -18,7 +18,7 @@ test.describe('Navigation', () => {
   test('should have get started CTA button', async ({ page }) => {
     await page.goto('/')
     
-    const getStartedButton = page.locator('a:has-text("Get Started")').first()
+    const getStartedButton = page.locator('a:has-text("Zacznij")').first()
     await expect(getStartedButton).toBeVisible()
   })
 

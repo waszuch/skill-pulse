@@ -27,23 +27,23 @@ export function Navbar() {
           <SignedIn>
             <div className="hidden md:flex gap-6">
               <Link href="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                Dashboard
+                Panel
               </Link>
               <Link href="/skills" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                Skills
+                Umiejętności
               </Link>
               <Link href="/projects" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                Projects
+                Projekty
               </Link>
             </div>
           </SignedIn>
           <SignedOut>
             <div className="hidden md:flex gap-6">
               <Link href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                Features
+                Funkcje
               </Link>
               <Link href="#about" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                About
+                O aplikacji
               </Link>
             </div>
           </SignedOut>
@@ -60,7 +60,7 @@ export function Navbar() {
                 </SheetTrigger>
                 <SheetContent className="p-0">
                   <SheetHeader className="px-6 pt-6 pb-4">
-                    <SheetTitle>Menu</SheetTitle>
+                  <SheetTitle>Menu</SheetTitle>
                   </SheetHeader>
                   <div className="flex flex-col gap-1 px-4 pb-4">
                     <Link
@@ -68,24 +68,24 @@ export function Navbar() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm font-medium px-4 py-3 rounded-md hover:bg-accent transition-colors"
                     >
-                      Dashboard
+                      Panel
                     </Link>
                     <Link
                       href="/skills"
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm font-medium px-4 py-3 rounded-md hover:bg-accent transition-colors"
                     >
-                      Skills
+                      Umiejętności
                     </Link>
                     <Link
                       href="/projects"
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm font-medium px-4 py-3 rounded-md hover:bg-accent transition-colors"
                     >
-                      Projects
+                      Projekty
                     </Link>
                     <div className="flex items-center gap-3 pt-4 mt-4 border-t px-4">
-                      <span className="text-sm text-muted-foreground">Account:</span>
+                      <span className="text-sm text-muted-foreground">Konto:</span>
                       <UserButton
                         appearance={{
                           elements: {
@@ -111,10 +111,10 @@ export function Navbar() {
           <SignedOut>
             <div className="hidden md:flex gap-2">
               <Button variant="ghost" asChild>
-                <Link href="/sign-in">Sign In</Link>
+                <Link href="/sign-in">Zaloguj</Link>
               </Button>
               <Button asChild>
-                <Link href="/sign-up">Get Started</Link>
+                <Link href="/sign-up">Zacznij</Link>
               </Button>
             </div>
             <div className="md:hidden">
@@ -126,7 +126,7 @@ export function Navbar() {
                 </SheetTrigger>
                 <SheetContent className="p-0">
                   <SheetHeader className="px-6 pt-6 pb-4">
-                    <SheetTitle>Menu</SheetTitle>
+                  <SheetTitle>Menu</SheetTitle>
                   </SheetHeader>
                   <div className="flex flex-col gap-1 px-4 pb-4">
                     <Link
@@ -134,24 +134,24 @@ export function Navbar() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm font-medium px-4 py-3 rounded-md hover:bg-accent transition-colors"
                     >
-                      Features
+                      Funkcje
                     </Link>
                     <Link
                       href="#about"
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-sm font-medium px-4 py-3 rounded-md hover:bg-accent transition-colors"
                     >
-                      About
+                      O aplikacji
                     </Link>
                     <div className="flex flex-col gap-2 pt-4 mt-4 border-t px-4">
                       <Button variant="ghost" asChild className="justify-start">
                         <Link href="/sign-in" onClick={() => setMobileMenuOpen(false)}>
-                          Sign In
+                          Zaloguj
                         </Link>
                       </Button>
                       <Button asChild className="justify-start">
                         <Link href="/sign-up" onClick={() => setMobileMenuOpen(false)}>
-                          Get Started
+                          Zacznij
                         </Link>
                       </Button>
                     </div>

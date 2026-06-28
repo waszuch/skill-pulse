@@ -77,13 +77,13 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor={field.name}>Project Title</Label>
+            <Label htmlFor={field.name}>Tytuł projektu</Label>
             <Input
               id={field.name}
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
               onBlur={field.handleBlur}
-              placeholder="e.g., E-commerce Platform"
+              placeholder="np. Platforma e-commerce"
               disabled={isLoading}
             />
             {field.state.meta.errors.length > 0 && (
@@ -101,13 +101,13 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor={field.name}>Description</Label>
+            <Label htmlFor={field.name}>Opis</Label>
             <Textarea
               id={field.name}
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
               onBlur={field.handleBlur}
-              placeholder="Describe your project..."
+              placeholder="Opisz swój projekt..."
               rows={5}
               disabled={isLoading}
             />
@@ -126,11 +126,11 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor="tech-input">Tech Stack</Label>
+            <Label htmlFor="tech-input">Technologie</Label>
             <div className="flex gap-2">
               <Input
                 id="tech-input"
-                placeholder="Add a technology and press Enter"
+                placeholder="Dodaj technologię i naciśnij Enter"
                 value={techInput}
                 onChange={(e) => setTechInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -149,7 +149,7 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
                 }}
                 disabled={isLoading}
               >
-                Add
+                Dodaj
               </Button>
             </div>
             {field.state.value.length > 0 && (
@@ -161,7 +161,8 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
                       type="button"
                       onClick={() => removeTech(tech)}
                       disabled={isLoading}
-                      className="ml-1 hover:bg-destructive/20 rounded-full p-0.5"
+                      aria-label={`Usuń technologię ${tech}`}
+                      className="ml-1 cursor-pointer rounded-full p-0.5 hover:bg-destructive/20 disabled:cursor-not-allowed"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -182,20 +183,20 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
           onChange: ({ value }) => {
             if (!value || value.trim() === "") return undefined;
             const result = projectSchema.shape.link.safeParse(value);
-            return result.success ? undefined : "Must be a valid URL";
+            return result.success ? undefined : "Podaj poprawny adres URL";
           },
         }}
       >
         {(field) => (
           <div className="space-y-2">
-            <Label htmlFor={field.name}>Project Link (Optional)</Label>
+            <Label htmlFor={field.name}>Link do projektu (opcjonalnie)</Label>
             <Input
               id={field.name}
               type="url"
               value={field.state.value}
               onChange={(e) => field.handleChange(e.target.value)}
               onBlur={field.handleBlur}
-              placeholder="https://example.com or https://github.com/user/repo"
+              placeholder="https://example.com albo https://github.com/user/repo"
               disabled={isLoading}
             />
             {field.state.meta.errors.length > 0 && (
@@ -208,11 +209,11 @@ export function ProjectForm({ initialData, onSubmit, onCancel, isLoading = false
       <div className="flex justify-end gap-3">
         {onCancel && (
           <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
-            Cancel
+            Anuluj
           </Button>
         )}
         <Button type="submit" disabled={isLoading}>
-          {isLoading ? "Saving..." : initialData ? "Update Project" : "Add Project"}
+          {isLoading ? "Zapisywanie..." : initialData ? "Zapisz zmiany" : "Dodaj projekt"}
         </Button>
       </div>
     </form>

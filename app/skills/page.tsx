@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { SkillCard } from "@/components/skill-card";
 import { SkillDialog } from "@/components/skill-dialog";
 import { LoadingSpinner } from "@/components/loading-spinner";
-import { ErrorMessage } from "@/components/error-message";
+import { DeleteConfirmDialog } from "@/components/delete-confirm-dialog";
 import type { SkillFormData } from "@/lib/schemas";
 import type { Id } from "@/convex/_generated/dataModel";
 import { Plus } from "lucide-react";
@@ -27,6 +27,8 @@ export default function SkillsPage() {
     tags: string[];
   } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [deletingSkillId, setDeletingSkillId] = useState<Id<"skills"> | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleOpenDialog = () => {
     setEditingSkill(null);
@@ -47,13 +49,21 @@ export default function SkillsPage() {
   };
 
   const handleDelete = async (id: Id<"skills">) => {
-    if (confirm("Are you sure you want to delete this skill?")) {
-      try {
-        await deleteSkill({ id });
-      } catch (error) {
-        console.error("Failed to delete skill:", error);
-        alert("Failed to delete skill. Please try again.");
-      }
+    setDeletingSkillId(id);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingSkillId) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteSkill({ id: deletingSkillId });
+      setDeletingSkillId(null);
+    } catch (error) {
+      console.error("Nie udało się usunąć umiejętności:", error);
+      alert("Nie udało się usunąć umiejętności. Spróbuj ponownie.");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -75,8 +85,8 @@ export default function SkillsPage() {
         });
       }
     } catch (error) {
-      console.error("Failed to save skill:", error);
-      alert("Failed to save skill. Please try again.");
+      console.error("Nie udało się zapisać umiejętności:", error);
+      alert("Nie udało się zapisać umiejętności. Spróbuj ponownie.");
     } finally {
       setIsLoading(false);
     }
@@ -90,32 +100,34 @@ export default function SkillsPage() {
     );
   }
 
+  const deletingSkill = skills.find((skill) => skill._id === deletingSkillId);
+
   return (
     <div className="container py-10">
       <div className="space-y-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">Skills</h1>
+            <h1 className="text-4xl font-bold tracking-tight">Umiejętności</h1>
             <p className="text-muted-foreground mt-2">
-              Manage and track your technical skills
+              Zarządzaj umiejętnościami technicznymi i śledź postępy
             </p>
           </div>
           <Button onClick={handleOpenDialog}>
             <Plus className="mr-2 h-4 w-4" />
-            Add Skill
+            Dodaj umiejętność
           </Button>
         </div>
 
         {skills.length === 0 ? (
           <Card>
             <CardHeader>
-              <CardTitle>No skills yet</CardTitle>
+              <CardTitle>Brak umiejętności</CardTitle>
               <CardDescription>
-                Start by adding your first skill to track your progress
+                Dodaj pierwszą umiejętność, aby zacząć śledzić postępy
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button onClick={handleOpenDialog}>Add Your First Skill</Button>
+              <Button onClick={handleOpenDialog}>Dodaj pierwszą umiejętność</Button>
             </CardContent>
           </Card>
         ) : (
@@ -140,6 +152,18 @@ export default function SkillsPage() {
           initialData={editingSkill || undefined}
           onSubmit={handleSubmit}
           isLoading={isLoading}
+        />
+        <DeleteConfirmDialog
+          open={deletingSkillId !== null}
+          onOpenChange={(open) => {
+            if (!open) setDeletingSkillId(null);
+          }}
+          title="Usunąć umiejętność?"
+          description={`Ta akcja jest nieodwracalna. ${
+            deletingSkill ? `Umiejętność "${deletingSkill.name}"` : "Wybrana umiejętność"
+          } zostanie trwale usunięta z Twojej listy.`}
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
         />
       </div>
     </div>

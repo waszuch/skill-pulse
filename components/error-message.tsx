@@ -8,7 +8,7 @@ interface ErrorMessageProps {
   onRetry?: () => void;
 }
 
-export function ErrorMessage({ title = "Something went wrong", message, onRetry }: ErrorMessageProps) {
+export function ErrorMessage({ title = "Coś poszło nie tak", message, onRetry }: ErrorMessageProps) {
   return (
     <Card className="border-destructive">
       <CardHeader>
@@ -21,7 +21,7 @@ export function ErrorMessage({ title = "Something went wrong", message, onRetry 
       {onRetry && (
         <CardContent>
           <Button onClick={onRetry} variant="outline">
-            Try Again
+            Spróbuj ponownie
           </Button>
         </CardContent>
       )}
